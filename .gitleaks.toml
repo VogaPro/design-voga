@@ -1,0 +1,14 @@
+# Configuração do gitleaks (VOG-23). Usa as regras padrão e só tira os falsos
+# positivos que já apareceram no código: chaves de tradução e de rótulo, que a
+# regra genérica confunde com « api key ».
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Chaves de tradução, rótulo e idempotência não são segredos"
+regexTarget = "line"
+regexes = [
+  '''\bi18nKey=''',
+  '''\b(label|detail)Key:''',
+  '''[Ii]dempotency[-_]?[Kk]ey''',
+]
